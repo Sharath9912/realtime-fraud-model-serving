@@ -6,3 +6,4 @@ data/*.csv
 mlruns/
 .pytest_cache/
 BUILD_PLAN.md
+mlflow.db
