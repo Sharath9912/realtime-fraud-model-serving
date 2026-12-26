@@ -19,7 +19,7 @@ single feature implementation used by both the training job and the API.
 2. ✅ Model training with scikit-learn + MLflow tracking and model artifact
 3. ✅ FastAPI scoring API (`/score`, `/health`) using the shared features
 4. ✅ API tests + latency check on the scoring path
-5. ⬜ Dockerfile and docker-compose for the serving app
+5. ✅ Dockerfile and docker-compose for the serving app
 6. ⬜ GitHub Actions CI (tests on every push), README polish
 
 ## Scoring latency
@@ -43,10 +43,22 @@ pytest                                        # generator + feature tests
 PYTHONPATH=src python loadtest/latency_check.py   # /score latency check
 ```
 
+## Run with Docker
+
+```bash
+docker compose up --build   # serves the API on http://localhost:8000
+curl http://localhost:8000/health
+```
+
+The image is `python:3.12-slim` with the app code and the trained model
+artifact (`artifacts/model.joblib`) baked in, running uvicorn as a
+non-root user. `docker-compose.yml` adds a `/health` healthcheck.
+
 ## Layout
 
 - `src/fraud_serving/data_generator.py` — synthetic transactions with realistic fraud patterns
 - `src/fraud_serving/features.py` — shared feature engineering (training + serving)
 - `loadtest/latency_check.py` — in-process latency check for `/score` (p50/p95)
+- `Dockerfile`, `docker-compose.yml` — container packaging for the API
 - `tests/` — pytest suite
-- `docker/`, `artifacts/` — added in later steps
+- `artifacts/` — trained model + metrics from the training step

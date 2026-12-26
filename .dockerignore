@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.pyc
+mlflow.db
+mlruns
+data
+tests
+loadtest
+BUILD_PLAN.md
+README.md
+docker-compose.yml
